@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhiram Rajesh — Software Developer & Data Analyst</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=uncut-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="fluidCanvas" aria-hidden="true"></canvas>
+
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="logo-mark">
+      <span>ABHIRAM</span>
+      <span>RAJESH</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="#work">WORK</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#education">EDUCATION</a>
+      <a href="#contact">CONTACT</a>
+      <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="true">
+        <span>MOTION</span>
+        <span class="toggle-pill"><span class="toggle-thumb"></span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="floating-menu-wrap" id="floatingMenuWrap">
+    <div class="floating-menu-bar" id="floatingMenuBar">
+      <div class="floating-links" id="floatingLinks">
+        <a href="#work">WORK</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+      <button type="button" class="menu-pill-btn" id="menuPillBtn" aria-expanded="false" aria-controls="floatingLinks">
+        <span class="menu-pill-label" id="menuPillLabel">MENU</span>
+        <span class="menu-pill-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="theme-switch-wrap">
+    <span class="theme-tooltip" id="themeTooltip">ADD SOME SPARKLE</span>
+    <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle dark sparkle mode" aria-pressed="false">
+      <span class="theme-thumb"></span>
+    </button>
+  </div>
+
+  <main>
+
+    <section id="home" class="home-section">
+      <div class="home-center">
+        <h1 class="home-display" aria-label="Software Developer">
+          <span class="line-left" id="homeLine1">SOFTWARE</span>
+          <span class="line-right" id="homeLine2">DEVELOPER</span>
+        </h1>
+      </div>
+
+      <div class="home-footer">
+        <div class="home-meta">
+          <p>SOFTWARE DEVELOPER INTERN AT KONCEPTSLAB</p>
+          <p>GURGAON, HARYANA, INDIA</p>
+        </div>
+        <a href="#statement" class="scroll-cue">
+          <span>SCROLL</span>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <section id="statement" class="statement-section">
+      <div class="statement-sticky">
+        <p class="statement-text" id="statementText">
+          I BUILD INTERACTIVE WEB APPLICATIONS AND EXECUTE DATA ANALYSIS USING MODERN TECH STACKS, BRIDGING DESIGN AND DEVELOPMENT WITHOUT LETTING QUALITY SLIP.
+        </p>
+        <div class="statement-progress">
+          <span class="statement-progress-bar" id="statementProgressBar"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work-section">
+      <div class="work-sticky" id="workSticky">
+        <div class="work-header">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow-text">SELECTED WORK</span>
+          <span class="work-counter" id="workCounter">01 / 03</span>
+        </div>
+
+        <div class="work-stage">
+          <div class="work-copy" id="workCopy">
+            <h2 class="work-title" id="workTitle">RETAIL CUSTOMER RETENTION</h2>
+            <p class="work-meta" id="workMeta">BUSINESS INTELLIGENCE · POWER BI & DAX</p>
+            <p class="work-desc" id="workDesc">
+              A Power BI dashboard bringing together demographic, transaction, and loyalty data to make churn patterns and customer behavior easier to explore. Built with Power Query transformations, data modeling, and custom DAX measures.
+            </p>
+            <div class="work-tags" id="workTags">
+              <span>Power BI</span>
+              <span>DAX</span>
+              <span>Power Query</span>
+            </div>
+            <div class="work-actions" id="workActions">
+              <a href="assets/projects/retail-customer-retention-ikea.docx" class="cta-link" download>
+                DOWNLOAD REPORT <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="assets/projects/retail-customer-retention-ikea.pbix" class="cta-link" download>
+                POWER BI FILE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="work-visual-wrap">
+            <div class="work-frame" id="workFrame">
+              <img id="workImage" src="assets/projects/ikea-dashboard-1.png" alt="Retail Customer Retention Analytics dashboard">
+              <canvas id="workWashCanvas" aria-hidden="true"></canvas>
+            </div>
+            <p class="work-caption">MOVE OVER THE PICTURE TO STIR THE WATER</p>
+          </div>
+        </div>
+
+        <div class="work-tabs" role="tablist" aria-label="Project selector">
+          <button type="button" class="work-tab is-active" data-index="0" role="tab" aria-selected="true">
+            <span class="tab-bar"><span class="tab-fill"></span></span>
+            <span class="tab-label">01 &nbsp; RETAIL CUSTOMER RETENTION</span>
+          </button>
+          <button type="button" class="work-tab" data-index="1" role="tab" aria-selected="false">
+            <span class="tab-bar"><span class="tab-fill"></span></span>
+            <span class="tab-label">02 &nbsp; SOCIAL MEDIA ANALYTICS</span>
+          </button>
+          <button type="button" class="work-tab" data-index="2" role="tab" aria-selected="false">
+            <span class="tab-bar"><span class="tab-fill"></span></span>
+            <span class="tab-label">03 &nbsp; STUDY-2-EASY</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+      <div class="section-header-row">
+        <div class="eyebrow-group">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow-text">SKILLS &amp; TOOLS</span>
+        </div>
+        <span class="eyebrow-sub">INTERACTIVE STACK PLAYGROUND</span>
+      </div>
+
+      <div class="bubble-field" id="bubbleField" role="list" aria-label="Animated technical skills and tools"></div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="eyebrow-group">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span class="eyebrow-text">ABOUT</span>
+      </div>
+
+      <div class="about-home">
+        <h2 class="about-display">
+          <span>HI, I’M</span>
+          <span class="about-portrait-row">
+            <span class="portrait-display" id="portraitDisplay">
+              <img src="assets/abhiram-rajesh.jpg" alt="Abhiram Rajesh">
+              <span class="portrait-mist" aria-hidden="true"></span>
+            </span>
+            <span class="about-name-overlay">ABHIRAM.</span>
+          </span>
+        </h2>
+        <p class="about-caption">STIR THE TRAY. IT DEVELOPS AGAIN.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>
+            I’m a Software Developer Intern at Konceptslab with a B.Tech in Computer Science &amp; Engineering from K.R. Mangalam University. I specialize in building sleek, interactive web applications using JavaScript, HTML5, CSS3, and Python—bridging the gap between clean visual aesthetics and smooth interaction design.
+          </p>
+        </div>
+
+        <div class="about-side">
+          <p>
+            Alongside full-stack front-end development, I execute data analytics and visualization workflows using Power BI, MySQL, Excel, and Python to turn raw datasets into actionable decisions.
+          </p>
+          <div class="pill-actions">
+            <a href="assets/projects/Abhiram_s_resume.pdf" class="outline-pill" download>
+              RESUME <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/AbhiramR24" target="_blank" rel="noopener" class="outline-pill">
+              GITHUB <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/abhiram-rajesh-363986221/" target="_blank" rel="noopener" class="outline-pill">
+              LINKEDIN <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="edu-section">
+      <div class="section-header-row">
+        <div class="eyebrow-group">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow-text">BACKGROUND</span>
+        </div>
+        <span class="eyebrow-sub">2018 — 2026</span>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-column">
+          <h3 class="edu-col-title">TRAINING &amp; CERTIFICATIONS</h3>
+          <div class="edu-list">
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>Data Science</h4>
+                <p>Internshala, Virtual</p>
+              </div>
+              <span class="edu-date">NOV 2025 - APR 2026</span>
+            </article>
+
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>Data Analyst in Python, Tableau, SQL &amp; ChatGPT</h4>
+                <p>Udemy, Virtual</p>
+              </div>
+              <span class="edu-date">JUL 2025</span>
+            </article>
+
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>The Complete Python Developer</h4>
+                <p>Udemy, Virtual</p>
+              </div>
+              <span class="edu-date">MAY 2023 - JUN 2023</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="edu-column">
+          <h3 class="edu-col-title">EDUCATION</h3>
+          <div class="edu-list">
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>B.Tech, Computer Science &amp; Engineering</h4>
+                <p>K.R. Mangalam University</p>
+              </div>
+              <span class="edu-date">2021 - 2025</span>
+            </article>
+
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>Senior Secondary (XII), CBSE</h4>
+                <p>Sherwood Convent School, Gurgaon</p>
+              </div>
+              <span class="edu-date">2019 - 2021</span>
+            </article>
+
+            <article class="edu-row">
+              <div class="edu-row-main">
+                <h4>Secondary (X), CBSE</h4>
+                <p>Mother Teresa Public School, Jalahalli, Bangalore</p>
+              </div>
+              <span class="edu-date">2018 - 2019</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="contact-section">
+      <div class="contact-top">
+        <div class="logo-mark">
+          <span>ABHIRAM</span>
+          <span>RAJESH</span>
+        </div>
+        <a href="#home" class="back-top">BACK TO TOP ↑</a>
+      </div>
+
+      <div class="contact-headline">
+        <span class="contact-line-1">LET'S</span>
+        <span class="contact-line-2">CONNECT!</span>
+      </div>
+
+      <div class="contact-bottom-grid">
+        <div class="contact-table">
+          <div class="contact-row">
+            <span class="contact-key">EMAIL</span>
+            <span class="contact-val" id="emailValue">abvalath@gmail.com</span>
+            <button type="button" class="outline-pill small-pill" id="copyEmailBtn">COPY</button>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">LINKEDIN</span>
+            <span class="contact-val">linkedin.com/in/abhiram-rajesh-363986221</span>
+            <a href="https://www.linkedin.com/in/abhiram-rajesh-363986221/" target="_blank" rel="noopener" class="outline-pill small-pill">
+              OPEN ↗
+            </a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">GITHUB</span>
+            <span class="contact-val">github.com/AbhiramR24</span>
+            <a href="https://github.com/AbhiramR24" target="_blank" rel="noopener" class="outline-pill small-pill">
+              OPEN ↗
+            </a>
+          </div>
+        </div>
+
+        <form class="minimal-form" id="contactForm">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="YOUR NAME" required aria-label="Your Name">
+            <input type="email" name="email" placeholder="YOUR EMAIL" required aria-label="Your Email">
+          </div>
+          <textarea name="message" rows="2" placeholder="WRITE A MESSAGE..." required aria-label="Your Message"></textarea>
+          <div class="form-actions">
+            <span class="form-status" id="formStatus" aria-live="polite"></span>
+            <button type="submit" class="outline-pill" id="submitBtn">SEND MESSAGE →</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="footer-meta">
+        <span>GURGAON, HARYANA, INDIA</span>
+        <span>One more stir before you go?</span>
+        <span>© 2026</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

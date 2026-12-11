@@ -1,0 +1,6 @@
+*.code-workspace
+.vscode/
+node_modules/
+.env
+messages.json
+.DS_Store
