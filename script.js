@@ -9,8 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35, vx: 0, vy: 0 };
 
   function resizeFluidCanvas() {
-    fluidCanvas.width = window.innerWidth;
-    fluidCanvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fluidCanvas.width = window.innerWidth * dpr;
+    fluidCanvas.height = window.innerHeight * dpr;
+    fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function initParticles() {
@@ -56,18 +58,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function renderFluid() {
-    fCtx.clearRect(0, 0, fluidCanvas.width, fluidCanvas.height);
     const isDark = document.documentElement.classList.contains('dark');
+    const viewW = window.innerWidth;
+    const viewH = window.innerHeight;
+    fCtx.clearRect(0, 0, viewW, viewH);
 
     if (isDark) {
       sparkles.forEach((s) => {
         if (motionEnabled) {
           s.x += s.vx;
           s.y += s.vy;
-          if (s.x < 0) s.x = fluidCanvas.width;
-          if (s.x > fluidCanvas.width) s.x = 0;
-          if (s.y < 0) s.y = fluidCanvas.height;
-          if (s.y > fluidCanvas.height) s.y = 0;
+          if (s.x < 0) s.x = viewW;
+          if (s.x > viewW) s.x = 0;
+          if (s.y < 0) s.y = viewH;
+          if (s.y > viewH) s.y = 0;
         }
         fCtx.fillStyle = `rgba(233, 233, 230, ${s.alpha})`;
         fCtx.beginPath();
@@ -91,8 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
               continue;
             }
           } else {
-            if (b.x < -100 || b.x > fluidCanvas.width + 100) b.vx *= -1;
-            if (b.y < -100 || b.y > fluidCanvas.height + 100) b.vy *= -1;
+            if (b.x < -100 || b.x > viewW + 100) b.vx *= -1;
+            if (b.y < -100 || b.y > viewH + 100) b.vy *= -1;
           }
         }
 
@@ -116,13 +120,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cursorDot = document.getElementById('cursorDot');
   window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') {
+      cursorDot.classList.remove('is-visible');
+      return;
+    }
     cursorDot.classList.add('is-visible');
     cursorDot.style.left = `${e.clientX}px`;
     cursorDot.style.top = `${e.clientY}px`;
   });
 
+  document.addEventListener('pointerleave', () => {
+    cursorDot.classList.remove('is-visible');
+  });
+
   document.querySelectorAll('a, button, .skill-bubble, .portrait-display, .work-frame').forEach((el) => {
-    el.addEventListener('pointerenter', () => cursorDot.classList.add('is-hovering'));
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') cursorDot.classList.add('is-hovering');
+    });
     el.addEventListener('pointerleave', () => cursorDot.classList.remove('is-hovering'));
   });
 
@@ -142,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       menuPillLabel.textContent = 'MENU';
       menuPillBtn.setAttribute('aria-expanded', 'false');
     }
-  });
+  }, { passive: true });
 
   menuPillBtn.addEventListener('click', () => {
     const isOpen = floatingMenuBar.classList.toggle('is-open');
@@ -274,13 +288,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const washCanvas = document.getElementById('workWashCanvas');
   const wCtx = washCanvas.getContext('2d');
 
-  let currentProjectIndex = 0;
+  let displayedProjectIndex = 0;
   let smokePuffs = [];
   let switchTimer = null;
+  let targetProjectIndex = 0;
+  let washCssW = 0;
+  let washCssH = 0;
 
   function syncWashCanvas() {
-    washCanvas.width = washCanvas.clientWidth || workFrame.clientWidth + 88;
-    washCanvas.height = washCanvas.clientHeight || workFrame.clientHeight + 88;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    washCssW = washCanvas.clientWidth || workFrame.clientWidth + 88;
+    washCssH = washCanvas.clientHeight || workFrame.clientHeight + 88;
+    washCanvas.width = washCssW * dpr;
+    washCanvas.height = washCssH * dpr;
+    wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   syncWashCanvas();
   window.addEventListener('resize', syncWashCanvas);
@@ -288,8 +309,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function triggerInkWashBurst(originX = null, originY = null, count = 24) {
     if (!motionEnabled) return;
-    const w = washCanvas.width;
-    const h = washCanvas.height;
+    const w = washCssW;
+    const h = washCssH;
 
     for (let i = 0; i < count; i++) {
       const cx = originX !== null ? originX + (Math.random() - 0.5) * 90 : w * (0.15 + Math.random() * 0.7);
@@ -314,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderWash() {
-    wCtx.clearRect(0, 0, washCanvas.width, washCanvas.height);
+    wCtx.clearRect(0, 0, washCssW, washCssH);
     const isDark = document.documentElement.classList.contains('dark');
     const rgb = isDark ? '220, 220, 215' : '24, 24, 26';
 
@@ -348,28 +369,43 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(renderWash);
 
   function applyProjectContent(index) {
-    if (index === currentProjectIndex) return;
-    currentProjectIndex = index;
+    if (index === targetProjectIndex) return;
+    targetProjectIndex = index;
+    clearTimeout(switchTimer);
+
+    if (index === displayedProjectIndex) {
+      workCopy.classList.remove('is-switching');
+      workFrame.classList.remove('is-developing');
+      return;
+    }
+
     const project = projects[index];
     if (!project) return;
 
-    clearTimeout(switchTimer);
     workCopy.classList.add('is-switching');
     workFrame.classList.add('is-developing');
     triggerInkWashBurst(null, null, 28);
 
     switchTimer = setTimeout(() => {
+      displayedProjectIndex = index;
       workCounter.textContent = project.number;
       workTitle.textContent = project.title;
       workMeta.textContent = project.meta;
       workDesc.textContent = project.desc;
       workTags.innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join('');
-      workActions.innerHTML = project.links
-        .map(
-          (link) =>
-            `<a href="${link.href}" class="cta-link" ${link.download ? 'download' : ''}>${link.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
-        )
-        .join('');
+
+      if (project.links.length > 0) {
+        workActions.hidden = false;
+        workActions.innerHTML = project.links
+          .map(
+            (link) =>
+              `<a href="${link.href}" class="cta-link" ${link.download ? 'download' : ''}>${link.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
+          )
+          .join('');
+      } else {
+        workActions.hidden = true;
+        workActions.innerHTML = '';
+      }
 
       workImage.src = project.image;
       workImage.alt = project.alt;

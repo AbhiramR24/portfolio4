@@ -233,11 +233,13 @@ button {
 .floating-menu-bar {
   display: flex;
   align-items: center;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  
   transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
 
@@ -343,7 +345,7 @@ button {
   padding: 3px;
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  
 }
 
 .theme-thumb {
@@ -614,8 +616,8 @@ footer {
 .work-tags span {
   font-size: 11px;
   letter-spacing: 0.05em;
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 5px 10px;
+  border-radius: 2px;
   border: 1px solid var(--line);
   color: var(--muted);
 }
@@ -653,10 +655,11 @@ footer {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: visible;
   background: var(--bg-2);
   border: 1px solid var(--line);
+  padding: 12px;
 }
 
 .work-frame img {
@@ -664,12 +667,12 @@ footer {
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 5px;
+  border-radius: 2px;
   transition: filter 0.45s var(--ease), opacity 0.45s var(--ease), transform 0.6s var(--ease);
 }
 
 .work-frame.is-developing img {
-  filter: blur(14px) grayscale(1) contrast(1.1);
+  
   opacity: 0.45;
   transform: scale(1.025);
 }
@@ -833,7 +836,7 @@ footer {
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 4px;
-  background: var(--bg-2);
+  background: var(--bg);
   cursor: pointer;
 }
 
@@ -841,8 +844,9 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   filter: grayscale(100%) contrast(1.08);
-  transition: filter 0.8s var(--ease), transform 0.8s var(--ease);
+  transition: filter 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .portrait-display.is-undeveloped img {
@@ -853,7 +857,7 @@ footer {
 .portrait-mist {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, transparent 45%, var(--bg) 98%);
+  background: radial-gradient(circle at 50% 50%, transparent 55%, var(--bg) 96%);
   pointer-events: none;
 }
 
@@ -1150,5 +1154,19 @@ footer {
     flex-direction: column;
     align-items: flex-start;
     padding-right: 0;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot {
+    display: none !important;
   }
 }
